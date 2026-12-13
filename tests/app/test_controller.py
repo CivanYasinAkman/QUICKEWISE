@@ -111,3 +111,11 @@ class ControllerTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_invalid_parameters_do_not_wipe_the_current_run(self):
+        self.run_to(60)
+        before = len(self.c.event_rows())
+        for kwargs in (dict(service_min=-1), dict(service_min=0), dict(horizon_min=0)):
+            with self.assertRaises(ValueError):
+                self.c.start_run("S4_ROAD_CLOSURES", "QUAKEWISE", **kwargs)
+        self.assertEqual(len(self.c.event_rows()), before)

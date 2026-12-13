@@ -92,6 +92,52 @@ class ToyNetwork(unittest.TestCase):
         self.assertEqual(toy(events)["missions"], toy(events)["missions"])
 
 
+class ParameterValidation(unittest.TestCase):
+    """Buse'nin PR #7 yorumu: süre parametreleri sonlu ve > 0 olmalı."""
+
+    def test_invalid_service_and_horizon_are_rejected(self):
+        for bad in (-1, 0, float("nan"), float("inf"), "abc", None):
+            with self.assertRaises(ValueError, msg=f"service_min={bad!r}"):
+                toy([], service_min=bad)
+            with self.assertRaises(ValueError, msg=f"horizon_min={bad!r}"):
+                toy([], horizon_min=bad)
+
+    def test_valid_small_values_still_work(self):
+        r = toy([ev(2, "PHOTO_REPORT", "B001")], service_min=0.5, horizon_min=1)
+        self.assertEqual(r["horizon_min"], 1.0)
+
+
+class CommandLine(unittest.TestCase):
+    """run_experiments.py komut satırı uç durumları (PR #7)."""
+
+    def run_cli(self, *args):
+        import subprocess, sys, tempfile
+        from pathlib import Path
+        out = tempfile.mkdtemp()
+        root = Path(__file__).resolve().parents[2]
+        proc = subprocess.run([sys.executable, "-m", "src.simulation.run_experiments",
+                               "--out", out, *args], cwd=root, capture_output=True, text=True)
+        return proc, Path(out)
+
+    def test_horizon_1_writes_valid_empty_csvs(self):
+        import csv
+        from src.simulation.engine import LOG_FIELDS, MISSION_FIELDS
+        proc, out = self.run_cli("--horizon", "1")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        with (out / "runs" / "S1_BASELINE__FCFS_missions.csv").open(encoding="utf-8") as f:
+            self.assertEqual(next(csv.reader(f)), list(MISSION_FIELDS))
+        with (out / "runs" / "S1_BASELINE__FCFS_events.csv").open(encoding="utf-8") as f:
+            self.assertEqual(next(csv.reader(f)), list(LOG_FIELDS))
+        self.assertEqual(len(list((out / "runs").glob("*.csv"))), 36)
+
+    def test_non_positive_service_min_fails_before_running(self):
+        for bad in ("-1", "0", "nan", "inf"):
+            proc, out = self.run_cli("--service-min", bad)
+            self.assertNotEqual(proc.returncode, 0, bad)
+            self.assertIn("service-min", proc.stderr)
+            self.assertFalse((out / "kpi_summary.csv").exists())
+
+
 class RepositoryScenarios(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

@@ -45,12 +45,14 @@ class AppController:
     def start_run(self, scenario="S1_BASELINE", policy="QUAKEWISE", *,
                   service_min=SERVICE_MIN, horizon_min=HORIZON_MIN):
         """Yeni koşu başlatır; öncekinin tüm çalışma verisini siler (koşular arası izolasyon)."""
+        # Önce geçerliliği doğrula; geçersiz parametre mevcut koşuyu/veriyi bozmasın.
+        new_scenario = prepare_scenario(scenario, self.buildings, self.teams, self.events,
+                                        self.predictions)
+        new_sim = Simulation(policy, self.buildings, self.roads, new_scenario, self.statuses,
+                             horizon_min=horizon_min, service_min=service_min)
         for table in database.RUNTIME_TABLES:
             self.conn.execute(f"DELETE FROM {table}")
-        self._scenario = prepare_scenario(scenario, self.buildings, self.teams, self.events,
-                                          self.predictions)
-        self.sim = Simulation(policy, self.buildings, self.roads, self._scenario, self.statuses,
-                              horizon_min=horizon_min, service_min=service_min)
+        self._scenario, self.sim = new_scenario, new_sim
         self.sim.start()
         cursor = self.conn.execute(
             "INSERT INTO runs(scenario, policy, horizon_min, service_min, prediction_source, "

@@ -11,6 +11,7 @@ Rastgelelik yoktur: aynı girdi her zaman aynı sonucu verir.
 """
 import heapq
 import itertools
+import math
 
 from src.sensor.dispatch_policies import dispatch
 from src.sensor.sensor_priority import build_priority
@@ -23,9 +24,21 @@ _ROUND = 6
 # Aynı dakikada işlem sırası: yollar, raporlar, ekip olayları
 _ORDER = {"ROAD_CLOSURE": 0, "ROAD_REOPEN": 0, "PHOTO_REPORT": 1,
           "SENSOR_REPORT": 1, "REPLAN": 2, "ARRIVE": 3, "COMPLETE": 4}
+LOG_FIELDS = ("time_min", "event_type", "target_id", "detail")
 MISSION_FIELDS = ("building_id", "team_id", "ready_min", "dispatch_min",
                   "arrival_min", "completion_min", "high_priority",
                   "travel_min", "replan_count")
+
+
+def _positive_finite(name, value):
+    """Süre parametreleri sonlu ve sıfırdan büyük olmalı; aksi halde olay sırası bozulur."""
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        raise ValueError(f"{name} bir sayı olmalı: {value!r}") from None
+    if not math.isfinite(number) or number <= 0:
+        raise ValueError(f"{name} sonlu ve sıfırdan büyük olmalı: {value!r}")
+    return number
 
 
 class Simulation:
@@ -36,8 +49,8 @@ class Simulation:
         self.roads = roads
         self.scenario = scenario
         self.statuses = statuses
-        self.horizon = float(horizon_min)
-        self.service = float(service_min)
+        self.horizon = _positive_finite("horizon_min", horizon_min)
+        self.service = _positive_finite("service_min", service_min)
         self.destination = {b["building_id"]: b["node_id"] for b in buildings}
         self.edge_min = {r["edge_id"]: float(r["travel_min"]) for r in roads}
         self.open_edges = set(self.edge_min)
