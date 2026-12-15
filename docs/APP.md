@@ -20,6 +20,7 @@ python -m unittest tests.simulation.test_engine tests.app.test_controller tests.
 - Üst çubuk: senaryo (S1–S6), politika, hizmet süresi, hız; **Başlat/Duraklat**, **Adım** (sıradaki olaya atlar), **Sıfırla**.
 - Harita: kurgusal koordinatlar; kapalı yollar kırmızı kesikli çizgi ve ✕ ile gösterilir; binalar öncelik rengiyle,
   rapor gelmemişler kesikli beyaz kutuyla; ekipler üçgenle (rota yoksa turuncu); fareyle bina bilgisi, tıklayınca tabloda seçim.
+- **? Yardım** düğmesi: haritadaki tüm sembollerin (renk, şekil, çizgi) açıklaması, kısa kullanım kılavuzu ve uyarılar.
 - Sekmeler: **Binalar** (tahmini kişi, öncelik, atanan ekip), **Ekipler**, **Olay günlüğü**, **Özet** (koşu bitince KPI'lar).
 
 ## Vatandaş sorgusu

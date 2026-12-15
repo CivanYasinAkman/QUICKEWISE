@@ -52,3 +52,38 @@ STATUS_PRELIMINARY = "Ön değerlendirme"
 def normalize(text):
     """Türkçe İ/I farkını gözeterek büyük/küçük harf duyarsız karşılaştırma için."""
     return str(text).replace("İ", "i").replace("I", "ı").lower().strip()
+
+
+# ---------- Yardım penceresi ----------
+HELP_TITLE = "Yardım · Harita ve ekran nasıl okunur?"
+HELP_MAP_TITLE = "Haritadaki semboller"
+HELP_SYMBOLS = [
+    ("no_report", "Boş, kesikli kare", "Bina için henüz rapor ulaşmadı (“kayıt yok”; hasar olmadığı anlamına gelmez)."),
+    ("p1", "Mavi kare", "Öncelik 1: düşük inceleme önceliği."),
+    ("p2", "Sarı kare", "Öncelik 2: orta inceleme önceliği."),
+    ("p3", "Kırmızı kare", "Öncelik 3: yüksek inceleme önceliği."),
+    ("active", "Kalın çerçeveli kare", "Bir ekip bu binaya gidiyor veya binada çalışıyor."),
+    ("done", "Soluk kare ve yeşil tik", "Müdahale (inceleme) tamamlandı."),
+    ("conflict", "Karede “?”", "Çelişkili kanıt: görüntü ve sensör aynı yönü göstermiyor; yine de yüksek öncelikle incelenir."),
+    ("team", "Siyah üçgen (T01…T05)", "Müdahale ekibi. Hareket ederken yol boyunca ilerler."),
+    ("stranded", "Turuncu üçgen", "Ekibin rotası kapalı yollar yüzünden kesildi; yol açılana kadar bekliyor."),
+    ("center", "Siyah elmas", "Koordinasyon merkezi: ekipler buradan yola çıkar."),
+    ("road", "Gri çizgi", "Açık yol (kalın: ana yol, ince: mahalle ve erişim yolları). Küçük gri noktalar kavşaktır."),
+    ("closed", "Kırmızı kesikli çizgi, ✕", "Kapalı yol. Ekipler bu yolu kullanamaz; zamanı gelince açılır."),
+    ("selected", "Mavi halka", "Seçili bina (haritadan ya da tablodan seçilir)."),
+]
+HELP_USE_TITLE = "Nasıl kullanılır?"
+HELP_USE = [
+    "Üstte senaryo (S1–S6) ve atama politikası (FCFS, NEAREST_TEAM, QUAKEWISE) seçilir; seçim değişince koşu başa döner.",
+    "▶ Başlat koşuyu oynatır, ⏸ Duraklat durdurur; ⏭ Adım bir sonraki olaya atlar; ↺ Sıfırla baştan başlatır. Hız seçicisi saniyede kaç simülasyon dakikası geçeceğini belirler.",
+    "Binalar sekmesinde bir satıra ya da haritada bir binaya tıklayınca ikisi birlikte seçilir; fareyi binanın üstüne getirmek özet bilgi gösterir.",
+    "Ekipler sekmesi ekiplerin durumunu, Olay günlüğü ne zaman ne olduğunu, Özet sekmesi koşu bitince performans göstergelerini (KPI) verir.",
+    "Vatandaş sorgusu sekmesi yalnızca o ana kadar ulaşmış kayıtları gösterir; doluluk, ekip ve öncelik bilgisi içermez.",
+]
+HELP_NOTE_TITLE = "Dikkat"
+HELP_NOTES = [
+    "Bu bir akademik simülasyondur; resmî bir yapısal güvenlik değerlendirmesi değildir ve gerçek müdahale emri üretmez.",
+    "Senaryo sentetiktir: mahalleler, binalar ve yollar gerçek bir yeri temsil etmez. Harita şematik bir ağ çizimidir, gerçek harita değildir.",
+    "Görüntü sınıfları, model tarafından önceden üretilmiş tahminlerdir; sensör verisi ve yol olayları simülasyon varsayımıdır.",
+    "“Tahmini kişi” sayısı daire sayısı ve ortalama kişi varsayımına dayanır; sayılmış bir değer değildir.",
+]
