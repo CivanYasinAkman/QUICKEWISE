@@ -3,15 +3,18 @@
 Run from the repository root (Python 3.9+; no additional packages):
 
 ```bash
-python src/sensor/sensor_priority.py --predictions data/sensor/example_image_predictions.csv
+python src/sensor/sensor_priority.py --predictions data/sensor/image_predictions.csv
 ```
 
-The generated table is `data/sensor/building_priorities.csv`. The five example
-image predictions are fictional placeholders. Replace the prediction input with
-Beyza's real CSV when available; columns are building_id and predicted_damage
-(0=no visible damage, 1=minor, 2=moderate, 3=severe).
+The generated table is `data/sensor/building_priorities.csv`. The input CSV
+contains `building_id` and `predicted_damage` (0 = no visible damage,
+1 = minor, 2 = moderate, 3 = severe or collapse).
+The five fictional predictions in `data/sensor/example_image_predictions.csv`
+can be used for a demo.
+
 Absent predictions remain unknown. The batch table assumes all sensor reports
-have arrived; the application must instead apply event timing.
+have arrived. The application applies event timing to determine which reports
+are available at each decision instant.
 
 ## Sensor and priority
 
@@ -41,7 +44,7 @@ buildings = read_csv("data/scenario/buildings.csv")
 roads = read_csv("data/scenario/roads.csv")
 statuses = sensor_statuses(buildings, read_csv("data/sensor/sensor_data.csv"))
 predictions = {r["building_id"]: r["predicted_damage"] for r in
-               read_csv("data/sensor/example_image_predictions.csv")}
+               read_csv("data/sensor/image_predictions.csv")}
 
 # At each simulation decision instant, after applying every event at that minute:
 priorities = build_priority(
