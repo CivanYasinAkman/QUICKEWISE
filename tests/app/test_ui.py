@@ -72,6 +72,20 @@ class WindowTests(unittest.TestCase):
                    for i in range(self.window.citizen.table.columnCount())]
         self.assertFalse(any("kişi" in h.lower() or "ekip" in h.lower() or "öncelik" in h.lower() for h in headers))
 
+    def test_help_dialog_explains_every_map_symbol(self):
+        from src.app import labels
+        w = self.window
+        w.helpb.click()
+        dialog = w.help_dialog
+        self.assertTrue(dialog.isVisible())
+        text = " ".join(label.text() for label in dialog.findChildren(type(w.clock)))
+        for _kind, name, description in labels.HELP_SYMBOLS:
+            self.assertIn(name, text)
+            self.assertIn(description, text)
+        for needle in ("resmî bir yapısal güvenlik", "gerçek bir yeri temsil etmez", "Başlat"):
+            self.assertIn(needle, text)
+        dialog.close()
+
 
 if __name__ == "__main__":
     unittest.main()

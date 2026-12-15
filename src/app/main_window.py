@@ -7,6 +7,7 @@ from PySide6.QtWidgets import (QComboBox, QDoubleSpinBox, QHBoxLayout, QHeaderVi
 
 from src.app import labels
 from src.app.citizen_view import CitizenView
+from src.app.help_dialog import HelpDialog
 from src.app.map_view import MapView
 
 TICK_MS = 50
@@ -49,6 +50,11 @@ class MainWindow(QMainWindow):
         self.reset()
 
     # ---------- yerleşim ----------
+    def show_help(self):
+        """Harita sembollerini ve ekranın kullanımını açıklayan pencere."""
+        self.help_dialog = HelpDialog(self)
+        self.help_dialog.show()
+
     def _build_operator(self):
         page = QWidget()
         layout = QVBoxLayout(page)
@@ -70,12 +76,13 @@ class MainWindow(QMainWindow):
         self.play = QPushButton("▶ Başlat")
         self.stepb = QPushButton("⏭ Adım")
         self.resetb = QPushButton("↺ Sıfırla")
+        self.helpb = QPushButton("? Yardım")
         for widget, label in ((self.scenario, "Senaryo:"), (self.policy, "Politika:"),
                               (self.service, "Hizmet süresi:"), (self.speed, "Hız:")):
             bar.addWidget(QLabel(label))
             bar.addWidget(widget)
         bar.addStretch(1)
-        for b in (self.play, self.stepb, self.resetb):
+        for b in (self.play, self.stepb, self.resetb, self.helpb):
             bar.addWidget(b)
         layout.addLayout(bar)
 
@@ -115,6 +122,7 @@ class MainWindow(QMainWindow):
         self.play.clicked.connect(self.toggle_play)
         self.stepb.clicked.connect(self.step)
         self.resetb.clicked.connect(self.reset)
+        self.helpb.clicked.connect(self.show_help)
         self.scenario.currentIndexChanged.connect(self.reset)
         self.policy.currentIndexChanged.connect(self.reset)
         self.service.editingFinished.connect(self.reset)
