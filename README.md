@@ -50,6 +50,11 @@ python src/scenario/validate_scenario.py
 python src/scenario/generate_scenario.py
 ```
 
-Görüntü sınıfları `data/sensor/image_predictions.csv` içindeki hazır tahminlerden okunur. Bağımsız görüntü modeli değerlendirmesi bekleniyor.
+Görüntü sınıfları `data/sensor/image_predictions.csv` içindeki hazır tahminlerden okunur. Görüntü modeli, ayrı tutulan 100 fotoğrafta değerlendirildi. Doğruluk %35,
+macro-F1 0,318 ve ağır hasar veya çökme sınıfında yakalama oranı %42,5 olarak
+ölçüldü. Testi başka bir bilgisayarda yeniden çalıştırmak için orijinal
+fotoğraflara erişim gerekiyor.
+
+[Görüntü modeli değerlendirmesi ve yeniden çalıştırma adımları](results/image/REPRODUCIBILITY.md)
 
 [Veri sözleşmesi](docs/DATA_CONTRACT.md) · [Sensör entegrasyonu](BUSE_INTEGRATION.md) · [Ekip çalışma kuralları](CONTRIBUTING.md)
