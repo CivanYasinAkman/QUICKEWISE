@@ -34,11 +34,15 @@ class ControllerTests(unittest.TestCase):
 
     def test_no_record_is_distinct_from_no_visible_damage(self):
         self.run_to(100)
-        no_damage = next(r for r in self.c.citizen_lookup() if r["building_id"] == "B001")
+        # Hazır tahminlerden "belirgin hasar yok" (sınıf 0) olan bir bina seç; sabit bina kimliği varsayma.
+        class0 = sorted(b for b, v in self.c.predictions.items() if str(v) == "0")
+        self.assertTrue(class0, "veride sınıf 0 tahmini olan bina yok")
+        bid = class0[0]
+        no_damage = next(r for r in self.c.citizen_lookup() if r["building_id"] == bid)
         self.assertTrue(no_damage["has_record"])
         self.assertIn("güvenli olduğu anlamına gelmez", no_damage["image_text"])
         self.run_to(0)
-        empty = self.c.citizen_lookup(query="B001")[0]
+        empty = self.c.citizen_lookup(query=bid)[0]
         self.assertEqual(empty["status"], labels.NO_RECORD)
         self.assertNotIn("hasar işareti yok", empty["image_text"])
 
