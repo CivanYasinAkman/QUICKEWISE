@@ -1,0 +1,31 @@
+building_id,original_label,predicted_damage,predicted_label,confidence
+B001,Partial or Total Collapse,3,severe_or_collapse,0.6782
+B002,Moderate,2,moderate,0.4449
+B003,Severe,2,moderate,0.5057
+B004,Moderate,2,moderate,0.5054
+B005,No Visible Damage,1,minor,0.4248
+B006,No Visible Damage,2,moderate,0.5097
+B007,Partial or Total Collapse,3,severe_or_collapse,0.671
+B008,Severe,3,severe_or_collapse,0.754
+B009,Minor,3,severe_or_collapse,0.3515
+B010,No Visible Damage,0,no_visible_damage,0.5828
+B011,Partial or Total Collapse,3,severe_or_collapse,0.5252
+B012,Moderate,3,severe_or_collapse,0.7425
+B013,No Visible Damage,0,no_visible_damage,0.5905
+B014,Minor,2,moderate,0.4897
+B015,Minor,2,moderate,0.7201
+B016,Severe,3,severe_or_collapse,0.9331
+B017,Minor,1,minor,0.3549
+B018,Moderate,3,severe_or_collapse,0.38
+B019,Partial or Total Collapse,2,moderate,0.4363
+B020,Severe,0,no_visible_damage,0.3949
+B021,Severe,2,moderate,0.5348
+B022,Partial or Total Collapse,3,severe_or_collapse,0.4951
+B023,Moderate,2,moderate,0.4068
+B024,Partial or Total Collapse,1,minor,0.3304
+B025,Severe,3,severe_or_collapse,0.6253
+B026,No Visible Damage,2,moderate,0.3927
+B027,Minor,2,moderate,0.5289
+B028,Minor,0,no_visible_damage,0.6429
+B029,Moderate,1,minor,0.662
+B030,No Visible Damage,0,no_visible_damage,0.6642

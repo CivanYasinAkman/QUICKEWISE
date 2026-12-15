@@ -1,0 +1,9 @@
+{
+    "model": "ResNet18 fine-tuned",
+    "test_samples": 100,
+    "accuracy": 0.35,
+    "macro_f1": 0.3176498970142234,
+    "macro_recall": 0.33125,
+    "macro_precision": 0.3541856060606061,
+    "severe_recall": 0.425
+}
