@@ -1,4 +1,6 @@
 """QUAKEWISE ana pencere: operatör paneli ve vatandaş sorgu sekmesi."""
+import time
+
 from PySide6.QtCore import QTimer, Qt
 from PySide6.QtGui import QBrush, QColor, QFont
 from PySide6.QtWidgets import (QComboBox, QDoubleSpinBox, QHBoxLayout, QHeaderView, QLabel,
@@ -30,9 +32,13 @@ def make_table(columns, widths):
 
 
 class MainWindow(QMainWindow):
-    def __init__(self, controller):
+    def __init__(self, controller, share=None, addresses=()):
+        """`share`: yerel ağda vatandaş anlık görüntüsünü yayınlayan ShareServer (yoksa ağ paylaşımı kapalı)."""
         super().__init__()
         self.controller = controller
+        self.share = share
+        self.addresses = list(addresses)
+        self._last_publish = 0.0
         self.setWindowTitle("QUAKEWISE · Deprem Hasar Değerlendirme ve Müdahale (akademik simülasyon)")
         self.resize(1480, 860)
         self.timer = QTimer(self)
@@ -42,7 +48,7 @@ class MainWindow(QMainWindow):
         tabs = QTabWidget()
         tabs.addTab(self._build_operator(), "Operatör paneli")
         self.citizen = CitizenView(controller)
-        tabs.addTab(self.citizen, "Vatandaş sorgusu")
+        tabs.addTab(self.citizen, "Vatandaş ekranı (önizleme)")
         self.tabs = tabs
         self.setCentralWidget(tabs)
         self.statusBar().showMessage("Veriler: sentetik senaryo; görüntü sınıfları model tahmini; "
@@ -85,6 +91,12 @@ class MainWindow(QMainWindow):
         for b in (self.play, self.stepb, self.resetb, self.helpb):
             bar.addWidget(b)
         layout.addLayout(bar)
+
+        self.net_label = QLabel()
+        self.net_label.setTextInteractionFlags(Qt.TextSelectableByMouse)
+        self.net_label.setStyleSheet("background:#e8f1fb;border:1px solid #b6cde8;border-radius:6px;padding:5px 8px;")
+        layout.addWidget(self.net_label)
+        self._show_network()
 
         clock_row = QHBoxLayout()
         self.clock = QLabel()
@@ -129,6 +141,28 @@ class MainWindow(QMainWindow):
         self.buildings.itemSelectionChanged.connect(self._row_selected)
         self.map.buildingClicked.connect(self._map_clicked)
         return page
+
+    def _show_network(self):
+        if self.share is None:
+            self.net_label.setText(f"<b>{labels.NETWORK_OFF}</b>")
+            return
+        if not self.addresses:
+            self.net_label.setText(f"<b>{labels.NETWORK_LABEL}:</b> ağ adresi bulunamadı "
+                                   f"(Wi-Fi'ye bağlı mısınız?) · port {self.share.port}")
+            self.net_label.setToolTip(labels.NETWORK_INFO_HELP)
+            return
+        text = " &nbsp;veya&nbsp; ".join(f"<b>{a}:{self.share.port}</b>" for a in self.addresses)
+        self.net_label.setText(f"{labels.NETWORK_LABEL}: {text}")
+        self.net_label.setToolTip(labels.NETWORK_INFO_HELP)
+
+    def _publish(self, force=False):
+        """Vatandaş istemcileri için anlık görüntüyü yayınlar (en fazla ~4 kez/sn; durunca veya bitince hemen)."""
+        if self.share is None:
+            return
+        now = time.monotonic()
+        if force or not self.timer.isActive() or self.controller.finished or now - self._last_publish > 0.25:
+            self.share.publish(self.controller.citizen_snapshot())
+            self._last_publish = now
 
     # ---------- kontroller ----------
     def reset(self):
@@ -175,6 +209,13 @@ class MainWindow(QMainWindow):
         self._fill_events(c.event_rows())
         self._fill_summary(c.summary())
         self.citizen.refresh()
+        self._publish()
+
+    def closeEvent(self, event):
+        self.timer.stop()
+        if self.share is not None:
+            self.share.stop()
+        super().closeEvent(event)
 
     def _cell(self, table, row, col, text, bg=None, bold=False, gray=False):
         item = QTableWidgetItem(str(text))

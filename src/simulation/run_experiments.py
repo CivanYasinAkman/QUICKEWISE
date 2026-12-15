@@ -8,7 +8,7 @@ import csv
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(getattr(sys, "_MEIPASS", None) or Path(__file__).resolve().parents[2])  # PyInstaller paketinde veri _MEIPASS altındadır
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 

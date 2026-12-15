@@ -87,3 +87,43 @@ HELP_NOTES = [
     "Görüntü sınıfları, model tarafından önceden üretilmiş tahminlerdir; sensör verisi ve yol olayları simülasyon varsayımıdır.",
     "“Tahmini kişi” sayısı daire sayısı ve ortalama kişi varsayımına dayanır; sayılmış bir değer değildir.",
 ]
+
+
+# ---------- Ağ paylaşımı / vatandaş istemcisi ----------
+CONNECT_TITLE = "QUAKEWISE · Operatöre bağlan"
+CONNECT_HEADING = "Operatörün adresini girin"
+CONNECT_HELP = ("Operatör uygulamasının üst kısmında “Vatandaş bağlantı adresi” yazar (örn. 192.168.1.20:8765). "
+                "Aynı Wi-Fi ağında olmanız gerekir. Bağlanınca operatörün başlattığı simülasyonun vatandaş "
+                "ekranını canlı görürsünüz; bu ekrandan veri girilemez ve simülasyon başlatılamaz.")
+CONNECT_FAIL = "Operatör uygulaması açık mı ve aynı ağda mısınız? Adresi kontrol edin."
+CITIZEN_FOOTER = ("Veriler: sentetik senaryo; görüntü sınıfları model tahmini; sensör verisi sentetik. "
+                  "Bu ekran operatörün çalıştırdığı simülasyonu gösterir.")
+
+
+# ---------- Operatör girişi ----------
+LOGIN_TITLE = "QUAKEWISE · Operatör girişi"
+LOGIN_HEADING = "Operatör girişi"
+LOGIN_FAIL = "Kullanıcı adı veya şifre hatalı."
+LOGIN_NOTE = ("Yalnızca giriş yapan operatör simülasyonu başlatabilir. Bu, gösterim amaçlı basit bir "
+              "denetimdir; gerçek bir kimlik doğrulama sistemi değildir.")
+NETWORK_LABEL = "Vatandaş bağlantı adresi"
+NETWORK_OFF = "Ağ paylaşımı kapalı (vatandaşlar bağlanamaz)"
+NETWORK_INFO_TITLE = "Vatandaş bağlantısı"
+NETWORK_INFO_HELP = ("Vatandaş uygulamasını açan kişiler, aşağıdaki adreslerden biriyle bu bilgisayara bağlanır "
+                     "(aynı Wi-Fi ağında olmanız gerekir). Hangisinin çalıştığı ağdan ağa değişir; çalışmazsa "
+                     "sıradakini deneyin. Bu bilgisayarın güvenlik duvarı izin istediğinde “İzin ver” deyin.")
+
+
+# ---------- Rol seçimi (başlatıcı) ----------
+ROLE_TITLE = "QUAKEWISE · Rol seçimi"
+ROLE_HEADING = "Hangi rolle devam etmek istersiniz?"
+ROLE_NOTE = ("Bu, yerel bir masaüstü prototipidir. Operatör girişi gösterim amaçlı basit bir denetimdir; "
+             "vatandaş tarafı yalnızca operatörün paylaştığı ekranı görür ve hiçbir şey gönderemez.")
+ROLES = {
+    "operator": ("Operatör olarak devam et",
+                 "Kullanıcı adı ve şifre ister. Simülasyonu yönetir; harita, bina ve ekip tablolarını, olay "
+                 "günlüğünü ve KPI özetini görür. Vatandaşlar bu bilgisayara ağdan bağlanır."),
+    "citizen": ("Vatandaş olarak devam et",
+                "Operatörün adresine bağlanır. Mahalle ve bina arayarak yalnızca ulaşmış ön bilgileri görür; "
+                "operatör verisi, ekip bilgisi ve doluluk tahmini görünmez."),
+}

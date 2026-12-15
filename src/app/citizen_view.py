@@ -1,4 +1,8 @@
-"""Vatandaş sorgu sekmesi: yalnızca ulaşmış ön bilgiler; veri girişi yoktur (tez 3.10.2)."""
+"""Vatandaş sorgu sekmesi: yalnızca ulaşmış ön bilgiler; veri girişi yoktur (tez 3.10.2).
+
+`controller` yerine, aynı üç şeyi sağlayan herhangi bir kaynak verilebilir: `neighborhoods()`,
+`citizen_lookup(neighborhood_id, query)` ve `clock` (yerel denetleyici veya uzaktan `RemoteCitizenSource`).
+"""
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QBrush, QColor, QFont
 from PySide6.QtWidgets import (QComboBox, QHBoxLayout, QHeaderView, QLabel, QLineEdit,
@@ -48,11 +52,21 @@ class CitizenView(QWidget):
         self.empty.setStyleSheet("color:#555;")
         layout.addWidget(self.empty)
 
-        self.hood.addItem("Tüm mahalleler", None)
-        for h in controller.neighborhoods():
-            self.hood.addItem(h["name"], h["neighborhood_id"])
+        self.set_neighborhoods(controller.neighborhoods())
         self.hood.currentIndexChanged.connect(self.refresh)
         self.search.textChanged.connect(self.refresh)
+
+    def set_neighborhoods(self, neighborhoods):
+        """Mahalle listesini kurar (seçili mahalle varsa korunur). Uzaktan bağlantıda ilk veriyle gelir."""
+        current = self.hood.currentData()
+        self.hood.blockSignals(True)
+        self.hood.clear()
+        self.hood.addItem("Tüm mahalleler", None)
+        for h in neighborhoods:
+            self.hood.addItem(h["name"], h["neighborhood_id"])
+        index = self.hood.findData(current)
+        self.hood.setCurrentIndex(max(index, 0))
+        self.hood.blockSignals(False)
 
     def refresh(self):
         rows = self.controller.citizen_lookup(self.hood.currentData(), self.search.text())

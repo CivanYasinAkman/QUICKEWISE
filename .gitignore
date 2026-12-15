@@ -7,3 +7,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 data/images/raw/
+build/
+dist/
+*.spec

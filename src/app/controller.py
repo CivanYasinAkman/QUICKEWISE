@@ -14,6 +14,9 @@ from src.simulation.engine import HORIZON_MIN, SERVICE_MIN, Simulation
 from src.simulation.run_experiments import ROOT, load_inputs
 
 
+SNAPSHOT_VERSION = 1
+
+
 class AppController:
     def __init__(self, db_path=":memory:"):
         self.buildings, self.roads, self.teams, self.events, self.predictions, self.statuses = load_inputs()
@@ -252,11 +255,23 @@ class AppController:
     def neighborhoods(self):
         return [dict(r) for r in self.conn.execute("SELECT * FROM neighborhoods ORDER BY neighborhood_id")]
 
+    def citizen_snapshot(self):
+        """Ağdan paylaşılan, yalnızca vatandaş ekranının gösterdiği bilgi (salt okunur anlık görüntü).
+
+        Doluluk, ekip, öncelik, senaryo/politika adı ve operatör kontrolü içermez.
+        """
+        return {"version": SNAPSHOT_VERSION, "clock_min": float(self.clock),
+                "horizon_min": float(self.horizon), "finished": bool(self.finished),
+                "neighborhoods": [dict(neighborhood_id=h["neighborhood_id"], name=h["name"])
+                                  for h in self.neighborhoods()],
+                "rows": self.citizen_lookup()}
+
     def citizen_lookup(self, neighborhood_id=None, query=""):
         """Yalnızca ulaşmış kayıtları gösterir. Doluluk, ekip, öncelik sayısı döndürülmez."""
         needle = labels.normalize(query)
         rows = self.conn.execute("""
             SELECT b.building_id, b.building_name, b.street, b.door_no, n.name AS neighborhood,
+                   b.neighborhood_id AS neighborhood_id,
                    s.review_status, s.sensor_status, s.damage_class,
                    p.received_min AS photo_min, v.received_min AS sensor_min
             FROM buildings b JOIN neighborhoods n ON n.neighborhood_id=b.neighborhood_id
@@ -273,7 +288,7 @@ class AppController:
             has_photo, has_sensor = r["photo_min"] is not None, r["sensor_min"] is not None
             entry = dict(building_id=r["building_id"], building_name=r["building_name"],
                          address=f"{r['street']} No: {r['door_no']}", neighborhood=r["neighborhood"],
-                         has_record=has_photo or has_sensor)
+                         neighborhood_id=r["neighborhood_id"], has_record=has_photo or has_sensor)
             if not entry["has_record"]:
                 entry.update(status=labels.NO_RECORD, image_text="", sensor_text="", report_min=None)
             else:
