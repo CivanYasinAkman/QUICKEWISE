@@ -26,7 +26,7 @@ Aşağıdaki komutları deponun ana klasöründe çalıştırın. PySide6 arayü
 
 ```bash
 python -m pip install PySide6 networkx
-python -m unittest tests.simulation.test_engine tests.app.test_controller tests.app.test_ui -v
+python -m unittest tests.simulation.test_engine tests.app.test_controller tests.app.test_ui tests.app.test_network -v
 ```
 
 ## 18 simülasyon deneyini yeniden üretme

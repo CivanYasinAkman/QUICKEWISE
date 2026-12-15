@@ -12,7 +12,7 @@ python -m src.app.main       # veritabanı bellekte; kalıcı dosya için: --db 
 Testler:
 
 ```bash
-python -m unittest tests.simulation.test_engine tests.app.test_controller tests.app.test_ui -v
+python -m unittest tests.simulation.test_engine tests.app.test_controller tests.app.test_ui tests.app.test_network -v
 ```
 
 ## Operatör paneli
@@ -48,3 +48,10 @@ Yeni koşu önceki koşunun çalışma verisini siler.
   (tez: önbellekteki tahmin rapor ulaşınca açılır).
 - Ağır işler (model çıkarımı) eklendiğinde ayrı iş parçacığına alınmalıdır; şu an simülasyon hafiftir.
 - Harita kurgusal koordinat kullanır; gerçek bir konumu temsil etmez.
+
+## Yerel ağ gösterim modu
+
+Operatör uygulaması (`python -m src.app.operator_main`, giriş: `admin` / `1234`) vatandaş ekranındaki bilgiyi
+yerel ağda salt okunur olarak yayınlar; vatandaş uygulaması (`python -m src.app.citizen_main`) operatörün
+adresine bağlanıp yalnızca o ekranı gösterir. İki ayrı `.exe` üretimi, güvenlik duvarı ve okul ağı sorunları için
+bkz. [NETWORK_DEMO.md](NETWORK_DEMO.md). Testler: `tests/app/test_network.py`.

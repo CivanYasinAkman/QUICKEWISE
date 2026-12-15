@@ -20,7 +20,7 @@ class WindowTests(unittest.TestCase):
 
     def test_tabs_open_and_switch(self):
         w = self.window
-        self.assertEqual([w.tabs.tabText(i) for i in range(w.tabs.count())], ["Operatör paneli", "Vatandaş sorgusu"])
+        self.assertEqual([w.tabs.tabText(i) for i in range(w.tabs.count())], ["Operatör paneli", "Vatandaş ekranı (önizleme)"])
         for i in (1, 0):
             w.tabs.setCurrentIndex(i)
             self.assertEqual(w.tabs.currentIndex(), i)
