@@ -1,0 +1,31 @@
+building_id,photo_path,source,license,original_label
+B001,data/images/scenario_photos/B001.jpg,https://doi.org/10.17603/ds2-6ptj-4c37,PENDING_VERIFICATION,Partial or Total Collapse
+B002,data/images/scenario_photos/B002.jpg,https://doi.org/10.17603/ds2-6ptj-4c37,PENDING_VERIFICATION,Moderate
+B003,data/images/scenario_photos/B003.jpg,https://doi.org/10.17603/ds2-6ptj-4c37,PENDING_VERIFICATION,Severe
+B004,data/images/scenario_photos/B004.jpg,https://doi.org/10.17603/ds2-6ptj-4c37,PENDING_VERIFICATION,Moderate
+B005,data/images/scenario_photos/B005.jpg,https://doi.org/10.17603/ds2-6ptj-4c37,PENDING_VERIFICATION,No Visible Damage
+B006,data/images/scenario_photos/B006.jpg,https://doi.org/10.17603/ds2-6ptj-4c37,PENDING_VERIFICATION,No Visible Damage
+B007,data/images/scenario_photos/B007.jpg,https://doi.org/10.17603/ds2-6ptj-4c37,PENDING_VERIFICATION,Partial or Total Collapse
+B008,data/images/scenario_photos/B008.jpg,https://doi.org/10.17603/ds2-6ptj-4c37,PENDING_VERIFICATION,Severe
+B009,data/images/scenario_photos/B009.jpg,https://doi.org/10.17603/ds2-6ptj-4c37,PENDING_VERIFICATION,Minor
+B010,data/images/scenario_photos/B010.webp,https://doi.org/10.17603/ds2-6ptj-4c37,PENDING_VERIFICATION,No Visible Damage
+B011,data/images/scenario_photos/B011.webp,https://doi.org/10.17603/ds2-6ptj-4c37,PENDING_VERIFICATION,Partial or Total Collapse
+B012,data/images/scenario_photos/B012.jpg,https://doi.org/10.17603/ds2-6ptj-4c37,PENDING_VERIFICATION,Moderate
+B013,data/images/scenario_photos/B013.jpg,https://doi.org/10.17603/ds2-6ptj-4c37,PENDING_VERIFICATION,No Visible Damage
+B014,data/images/scenario_photos/B014.jpg,https://doi.org/10.17603/ds2-6ptj-4c37,PENDING_VERIFICATION,Minor
+B015,data/images/scenario_photos/B015.jpg,https://doi.org/10.17603/ds2-6ptj-4c37,PENDING_VERIFICATION,Minor
+B016,data/images/scenario_photos/B016.jpg,https://doi.org/10.17603/ds2-6ptj-4c37,PENDING_VERIFICATION,Severe
+B017,data/images/scenario_photos/B017.webp,https://doi.org/10.17603/ds2-6ptj-4c37,PENDING_VERIFICATION,Minor
+B018,data/images/scenario_photos/B018.webp,https://doi.org/10.17603/ds2-6ptj-4c37,PENDING_VERIFICATION,Moderate
+B019,data/images/scenario_photos/B019.jpg,https://doi.org/10.17603/ds2-6ptj-4c37,PENDING_VERIFICATION,Partial or Total Collapse
+B020,data/images/scenario_photos/B020.webp,https://doi.org/10.17603/ds2-6ptj-4c37,PENDING_VERIFICATION,Severe
+B021,data/images/scenario_photos/B021.jpg,https://doi.org/10.17603/ds2-6ptj-4c37,PENDING_VERIFICATION,Severe
+B022,data/images/scenario_photos/B022.jpg,https://doi.org/10.17603/ds2-6ptj-4c37,PENDING_VERIFICATION,Partial or Total Collapse
+B023,data/images/scenario_photos/B023.jpg,https://doi.org/10.17603/ds2-6ptj-4c37,PENDING_VERIFICATION,Moderate
+B024,data/images/scenario_photos/B024.jpg,https://doi.org/10.17603/ds2-6ptj-4c37,PENDING_VERIFICATION,Partial or Total Collapse
+B025,data/images/scenario_photos/B025.jpg,https://doi.org/10.17603/ds2-6ptj-4c37,PENDING_VERIFICATION,Severe
+B026,data/images/scenario_photos/B026.jpg,https://doi.org/10.17603/ds2-6ptj-4c37,PENDING_VERIFICATION,No Visible Damage
+B027,data/images/scenario_photos/B027.jpg,https://doi.org/10.17603/ds2-6ptj-4c37,PENDING_VERIFICATION,Minor
+B028,data/images/scenario_photos/B028.jpg,https://doi.org/10.17603/ds2-6ptj-4c37,PENDING_VERIFICATION,Minor
+B029,data/images/scenario_photos/B029.jpg,https://doi.org/10.17603/ds2-6ptj-4c37,PENDING_VERIFICATION,Moderate
+B030,data/images/scenario_photos/B030.jpg,https://doi.org/10.17603/ds2-6ptj-4c37,PENDING_VERIFICATION,No Visible Damage
